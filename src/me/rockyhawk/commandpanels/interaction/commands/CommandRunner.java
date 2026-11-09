@@ -37,10 +37,11 @@ public class CommandRunner {
             }
 
             int nextIndex = index + 1;
-            Bukkit.getGlobalRegionScheduler().runDelayed(
+            player.getScheduler().runDelayed(
                     ctx.plugin,
                     task -> runCommands(panel, player, commands, nextIndex),
-                    ticks
+                    null,
+                    Math.max(1, ticks)
             );
             return;
         }
