@@ -30,6 +30,7 @@ public record PanelItem(
         String potionColor,
         String potion,
         String tooltipStyle,
+        String tooltipSplitline,
         List<String> banner,
         List<String> enchantments
 ) {
@@ -57,6 +58,7 @@ public record PanelItem(
             String potionColor,
             String potion,
             String tooltipStyle,
+            String tooltipSplitline,
             List<String> banner,
             List<String> enchantments
     ) {
@@ -83,6 +85,7 @@ public record PanelItem(
         this.potionColor = potionColor;
         this.potion = potion;
         this.tooltipStyle = tooltipStyle;
+        this.tooltipSplitline = tooltipSplitline;
         this.banner = List.copyOf(banner);
         this.enchantments = List.copyOf(enchantments);
     }
@@ -112,6 +115,7 @@ public record PanelItem(
         String potionColor = section.getString("potion-color", null);
         String potion = section.getString("potion", null);
         String tooltipStyle = section.getString("tooltip-style", null);
+        String tooltipSplitline = section.getString("tooltip-splitline", null);
 
         List<String> banner = section.getStringList("banner");
         List<String> enchanted = section.getStringList("enchantments");
@@ -140,13 +144,14 @@ public record PanelItem(
                 potionColor,
                 potion,
                 tooltipStyle,
+                tooltipSplitline,
                 banner,
                 enchanted
         );
     }
 
     public CommandActions getClickActions(ClickType clickType) {
-        if(!actions.requirements().isEmpty() || !actions.commands().isEmpty()) return actions;
+        if (!actions.requirements().isEmpty() || !actions.commands().isEmpty()) return actions;
         // LEFT case defaults
         return switch (clickType) {
             case RIGHT -> rightClick;

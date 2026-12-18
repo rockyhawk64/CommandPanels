@@ -43,6 +43,13 @@ public class NameHandler {
             modified = true;
         }
 
+        if (panelItem.tooltipSplitline() != null) {
+            tooltipBuilder.splitLines(
+                    Boolean.parseBoolean(ctx.text.parseTextToString(player, panelItem.tooltipSplitline()))
+            );
+            modified = true;
+        }
+
         if (!Boolean.parseBoolean(ctx.text.parseTextToString(player, panelItem.tooltip()))) {
             tooltipBuilder.hideTooltip(true);
             modified = true;
